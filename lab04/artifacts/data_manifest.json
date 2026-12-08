@@ -1,0 +1,181 @@
+{
+  "version": "v1",
+  "date": "2026-12-08",
+  "sources": {
+    "elliptic": {
+      "title": "Elliptic Data Set, версия 1 от 31.07.2019",
+      "page": "https://www.kaggle.com/datasets/ellipticco/elliptic-data-set",
+      "license": "CC BY-NC-ND 4.0",
+      "synthetic": false,
+      "files": {
+        "elliptic_txs_features.csv": {
+          "bytes": 689683771,
+          "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+        },
+        "elliptic_txs_classes.csv": {
+          "bytes": 3305144,
+          "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+        },
+        "elliptic_txs_edgelist.csv": {
+          "bytes": 4470584,
+          "sha256": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e"
+        }
+      }
+    },
+    "paysim": {
+      "title": "PaySim, версия 2 от 03.04.2017",
+      "page": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "license": "CC BY-SA 4.0",
+      "synthetic": true,
+      "files": {
+        "PS_20174392719_1491204439457_log.csv": {
+          "bytes": 493534783,
+          "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b"
+        }
+      }
+    }
+  },
+  "elliptic": {
+    "raw": {
+      "transactions": 203769,
+      "edges": 234355,
+      "time_steps": 49,
+      "features": 165,
+      "illicit": 4545,
+      "licit": 42019,
+      "unknown": 157205
+    },
+    "clean": {
+      "transactions_in_graph": 203769,
+      "labeled_for_training_and_metrics": 46564,
+      "removed": 0,
+      "model_features": 165,
+      "not_features": [
+        "txId",
+        "time_step",
+        "class",
+        "split"
+      ],
+      "scaler": "fit on train steps 1-30 only"
+    },
+    "checks": {
+      "txId уникален": "да",
+      "у каждой транзакции есть строка в файле классов": "да",
+      "пустых значений в признаках и классах": "0",
+      "признаков с одним значением": "0",
+      "ребер с несуществующей транзакцией": "0",
+      "ребер из транзакции в нее же": "0",
+      "повторяющихся ребер": "0",
+      "пар встречных ребер": "0",
+      "ребер между разными шагами": "0",
+      "компонент связности (без учета направления)": "49",
+      "шагов, где больше одной компоненты": "0",
+      "транзакций без единого ребра": "0"
+    },
+    "duplicate_feature_groups": {
+      "groups": 15,
+      "rows": 49,
+      "across_steps": 0,
+      "label_conflicts": 0
+    },
+    "split_v1": {
+      "train": {
+        "steps": [
+          1,
+          30
+        ],
+        "транзакций": 123287,
+        "размечено": 26905,
+        "незаконных": 2954,
+        "законных": 23951,
+        "без_метки": 96382
+      },
+      "validation": {
+        "steps": [
+          31,
+          35
+        ],
+        "транзакций": 18485,
+        "размечено": 4330,
+        "незаконных": 690,
+        "законных": 3640,
+        "без_метки": 14155
+      },
+      "test": {
+        "steps": [
+          36,
+          49
+        ],
+        "транзакций": 61997,
+        "размечено": 15329,
+        "незаконных": 901,
+        "законных": 14428,
+        "без_метки": 46668
+      }
+    }
+  },
+  "paysim": {
+    "raw": {
+      "rows": 6362620,
+      "columns": 11,
+      "steps": [
+        1,
+        743
+      ],
+      "fraud": 8213,
+      "duplicates": 0
+    },
+    "clean": {
+      "removed": 0,
+      "model_features": [
+        "type",
+        "amount",
+        "graph of shared recipients"
+      ],
+      "not_features": [
+        "step",
+        "nameOrig",
+        "nameDest",
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest",
+        "isFlaggedFraud"
+      ]
+    },
+    "split_v1": {
+      "train": {
+        "days": [
+          1,
+          12
+        ],
+        "operations": 3958316,
+        "fraud": 3279
+      },
+      "validation": {
+        "days": [
+          13,
+          14
+        ],
+        "operations": 826459,
+        "fraud": 488
+      },
+      "test": {
+        "days": [
+          15,
+          17
+        ],
+        "operations": 1202642,
+        "fraud": 822
+      },
+      "stress": {
+        "days": [
+          18,
+          31
+        ],
+        "operations": 375203,
+        "fraud": 3624
+      }
+    }
+  }
+}
