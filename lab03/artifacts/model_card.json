@@ -1,0 +1,43 @@
+{
+  "задача": "вероятность того, что вино получит оценку 7 и выше",
+  "данные": {
+    "источник": "Kaggle rajyellow46/wine-quality, версия 1",
+    "sha256": "cb01f91c70de066f85d4cffac3bb163e4719523861cd79ba8825b722cf98b48c",
+    "строк после очистки": 5320,
+    "dev": 4256,
+    "test": 1064
+  },
+  "модель": "Случайный лес",
+  "параметры": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 400,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "порог": 0.3225,
+  "метрики на test": {
+    "PR-AUC": 0.581,
+    "ROC-AUC": 0.8412,
+    "Precision@10%": 0.6636
+  },
+  "версии": {
+    "python": "3.13.9",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  }
+}
