@@ -1,0 +1,88 @@
+{
+  "version": "v2",
+  "date": "2026-12-08",
+  "based_on": "v1 (ЛР 4)",
+  "changes_from_v1": [
+    "PaySim: исключены 16 операций с нулевой суммой (artifacts/excluded_rows_paysim.csv)",
+    "PaySim: сумма в признаке обрезается на 10 млн",
+    "PaySim: граф по общим получателям строится внутри суток",
+    "Elliptic: для нейросетей признаки обрезаются по квантилям 0,1% и 99,9% обучения",
+    "Elliptic: 17 неустойчивых признаков помечены для проверки в ЛР 8, состав признаков не изменен"
+  ],
+  "files": {
+    "elliptic_txs_features.csv": {
+      "bytes": 689683771,
+      "sha256": "fd7f83573443c9e302e371d3f110e3b6224160f5d1ed8a287757936127800ff0"
+    },
+    "elliptic_txs_classes.csv": {
+      "bytes": 3305144,
+      "sha256": "93e2e7b2405c735ba752bf6ba06b947561deddd1f5a8fc91e46f6a4c0e439493"
+    },
+    "elliptic_txs_edgelist.csv": {
+      "bytes": 4470584,
+      "sha256": "a35053ba68a98e4382cae2ba65b9d9e36b23b6439e02dff084971b1b72a5156e"
+    },
+    "PS_20174392719_1491204439457_log.csv": {
+      "bytes": 493534783,
+      "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b"
+    }
+  },
+  "elliptic": {
+    "transactions": 203769,
+    "edges": 234355,
+    "labeled": 46564,
+    "illicit": 4545,
+    "split": {
+      "train": {
+        "транзакций": 123287,
+        "размечено": 26905,
+        "незаконных": 2954
+      },
+      "val": {
+        "транзакций": 18485,
+        "размечено": 4330,
+        "незаконных": 690
+      },
+      "test": {
+        "транзакций": 61997,
+        "размечено": 15329,
+        "незаконных": 901
+      }
+    }
+  },
+  "paysim": {
+    "raw_rows": 6362620,
+    "clean_rows": 6362604,
+    "raw_fraud": 8213,
+    "clean_fraud": 8197,
+    "synthetic": true,
+    "split": {
+      "train": {
+        "операций": 3958313,
+        "мошеннических": 3276
+      },
+      "val": {
+        "операций": 826459,
+        "мошеннических": 488
+      },
+      "test": {
+        "операций": 1202641,
+        "мошеннических": 821
+      },
+      "stress": {
+        "операций": 375191,
+        "мошеннических": 3612
+      }
+    }
+  },
+  "quality_checks": {
+    "file": "artifacts/quality_checks.csv",
+    "statuses": {
+      "найдено": 15,
+      "пройдена": 12,
+      "к сведению": 3
+    }
+  },
+  "exclusions": "artifacts/exclusions.csv",
+  "feature_roles": "artifacts/feature_roles_v2.json"
+}
