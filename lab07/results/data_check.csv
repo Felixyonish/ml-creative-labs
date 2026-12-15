@@ -1,0 +1,16 @@
+массив,форма,тип,совпадает с v2
+elliptic_txId,203769,int64,да
+elliptic_step,203769,int16,да
+elliptic_split,203769,int8,да
+elliptic_y,203769,int8,да
+elliptic_X_raw,203769 x 165,float32,да
+elliptic_X_nn,203769 x 165,float32,да
+elliptic_edge_src,234355,int32,да
+elliptic_edge_dst,234355,int32,да
+elliptic_copy_flag,203769,bool,да
+elliptic_unstable,165,bool,да
+paysim_X,6362604 x 6,float32,да
+paysim_y,6362604,int8,да
+paysim_day,6362604,int16,да
+paysim_split,6362604,int8,да
+paysim_dest_day,6362604,int64,да
