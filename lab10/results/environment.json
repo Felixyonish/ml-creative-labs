@@ -1,0 +1,12 @@
+{
+ "python": "3.13.9",
+ "numpy": "2.5.5",
+ "pandas": "3.1.2",
+ "scipy": "1.18.1",
+ "scikit-learn": "1.9.1",
+ "система": "Windows 11",
+ "процессор": "AMD64",
+ "torch": "2.12.0+cpu",
+ "torch_geometric": "2.7.0",
+ "matplotlib": "3.11.2"
+}
