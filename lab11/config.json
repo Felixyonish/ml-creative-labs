@@ -1,0 +1,18 @@
+{
+ "config_version": "1.0",
+ "module_version": "1.0",
+ "model_file": "model/model_v1.json",
+ "model_sha256": "4030dc52447c094608810eaefef316693b08fc6886292b9ba306fbacfb9c0588",
+ "journal_file": "runtime/decisions.jsonl",
+ "k_default": 640,
+ "k_max": 5000,
+ "max_transactions": 25000,
+ "max_body_bytes": 134217728,
+ "max_period_chars": 64,
+ "max_actor_chars": 64,
+ "max_comment_chars": 500,
+ "top_features": 3,
+ "explanation_template": "1.0",
+ "host": "127.0.0.1",
+ "port": 8765
+}

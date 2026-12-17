@@ -1,0 +1,502 @@
+{
+ "environment": {
+  "python": "3.13.9",
+  "система": "Windows 11",
+  "модуль": "1.0",
+  "конфигурация": "1.0",
+  "модель": "А: логистическая регрессия на 165 признаках транзакции (baseline ЛР 7)",
+  "sha256 модели": "4030dc52447c094608810eaefef316693b08fc6886292b9ba306fbacfb9c0588",
+  "версия данных модели": "v2",
+  "шаблон объяснения": "1.0",
+  "сторонние библиотеки": "не используются",
+  "время записей журнала в примерах": "2026-12-16T10:00:00Z"
+ },
+ "passed": 25,
+ "total": 25,
+ "cases": [
+  {
+   "case": "normal",
+   "input": "синтетический закрытый период: 40 транзакций, 50 связей, k = 5",
+   "basis": "обычный сценарий",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "queue": "5 карточек по убыванию risk"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     9000000002,
+     9000000008,
+     9000000004,
+     9000000005,
+     9000000001
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "knowledge_decision",
+   "input": "решение «подозрительная» о транзакции 9000000001, соседе первого места",
+   "basis": "журнал решений (слой знаний ЛР 10)",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "recorded"
+   },
+   "actual": {
+    "http": 200,
+    "status": "recorded",
+    "error": null
+   },
+   "passed": true
+  },
+  {
+   "case": "knowledge",
+   "input": "тот же период после решения о соседе",
+   "basis": "журнал попадает в карточку",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "queue": "тот же порядок; в карточке первого места решение о соседе"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     9000000002,
+     9000000008,
+     9000000004,
+     9000000005,
+     9000000001
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "out_of_range",
+   "input": "период из 6 транзакций, у одной признаки в 1000 раз больше обычных",
+   "basis": "незнакомый вход: значения вне диапазона обучения",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "queue": "карточка с пометкой out_of_range"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     9000001002,
+     9000001001,
+     9000001003,
+     9000001005,
+     9000001006,
+     9000001004
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "empty",
+   "input": "пустой список транзакций",
+   "basis": "корректный запрос без транзакций: не ошибка",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "no_transactions",
+    "queue": "пустая"
+   },
+   "actual": {
+    "http": 200,
+    "status": "no_transactions",
+    "error": null,
+    "queue": [],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "other_source",
+   "input": "6 чисел перевода PaySim вместо 165 признаков Elliptic",
+   "basis": "другой источник данных",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "wrong_feature_count"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "wrong_feature_count",
+    "where": {
+     "transaction": 0,
+     "features": 6
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "with_time_step",
+   "input": "166 чисел: номер шага вместе с признаками",
+   "basis": "R3: номер шага не вход модели",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "wrong_feature_count"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "wrong_feature_count",
+    "where": {
+     "transaction": 0,
+     "features": 166
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "label_field",
+   "input": "у транзакции поле class с меткой",
+   "basis": "R3: метки не вход модели",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "forbidden_field"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "forbidden_field",
+    "where": {
+     "transaction": 0,
+     "field": "class"
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "not_number",
+   "input": "признак строкой \"0.5\"",
+   "basis": "контракт: только числа",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "feature_must_be_number"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "feature_must_be_number",
+    "where": {
+     "transaction": 0,
+     "feature": 5
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "not_finite",
+   "input": "признак NaN",
+   "basis": "контракт: только конечные числа",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "feature_not_finite"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "feature_not_finite",
+    "where": {
+     "transaction": 0,
+     "feature": 8
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "bad_txid",
+   "input": "txId строкой",
+   "basis": "контракт: txId целое",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "txid_must_be_integer"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "txid_must_be_integer",
+    "where": {
+     "transaction": 0
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "duplicate_txid",
+   "input": "одна транзакция дважды",
+   "basis": "контракт: txId без повторов",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "duplicate_txid"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "duplicate_txid",
+    "where": {
+     "transaction": 1,
+     "txId": 9000000024
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "edge_outside",
+   "input": "связь с транзакцией не из периода",
+   "basis": "связи только внутри периода",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "edge_outside_period"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "edge_outside_period",
+    "where": {
+     "edge": 0
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "k_zero",
+   "input": "k = 0",
+   "basis": "контракт: k от 1 до 5000",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "k_out_of_range"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "k_out_of_range",
+    "where": {
+     "k": 0
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "k_text",
+   "input": "k строкой \"5\"",
+   "basis": "контракт: k целое",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "k_must_be_integer"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "k_must_be_integer"
+   },
+   "passed": true
+  },
+  {
+   "case": "not_object",
+   "input": "массив [1, 2] вместо объекта",
+   "basis": "контракт: JSON-объект",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "object_required"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "object_required"
+   },
+   "passed": true
+  },
+  {
+   "case": "invalid_json",
+   "input": "обрезанный JSON",
+   "basis": "контракт: корректный JSON",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "invalid_json"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "invalid_json"
+   },
+   "passed": true
+  },
+  {
+   "case": "too_many",
+   "input": "25 001 транзакция",
+   "basis": "предел max_transactions = 25 000",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "too_many_transactions"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "too_many_transactions",
+    "where": {
+     "transactions": 25001
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "decision_invalid",
+   "input": "решение «мошенник»",
+   "basis": "решение только из трех вариантов",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "decision_invalid"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "decision_invalid"
+   },
+   "passed": true
+  },
+  {
+   "case": "body_too_large",
+   "input": "заголовок Content-Length: 200 000 000 байт",
+   "basis": "предел max_body_bytes = 128 МБ",
+   "config": "основная",
+   "expected": {
+    "http": 413,
+    "error": "body_too_large"
+   },
+   "actual": {
+    "http": 413,
+    "status": "error",
+    "error": "body_too_large",
+    "where": {
+     "bytes": 200000000
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "unknown_path",
+   "input": "POST /search",
+   "basis": "неизвестный путь",
+   "config": "основная",
+   "expected": {
+    "http": 404,
+    "error": "not_found"
+   },
+   "actual": {
+    "http": 404,
+    "status": "error",
+    "error": "not_found"
+   },
+   "passed": true
+  },
+  {
+   "case": "health",
+   "input": "GET /health",
+   "basis": "состояние модуля",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null
+   },
+   "passed": true
+  },
+  {
+   "case": "fallback_no_journal",
+   "input": "обычный период, модель недоступна, журнал пуст",
+   "basis": "резервный путь без решений о соседях",
+   "config": "неверный sha256 модели",
+   "expected": {
+    "http": 200,
+    "status": "fallback",
+    "queue": "пустая, предупреждение no_journal_decisions"
+   },
+   "actual": {
+    "http": 200,
+    "status": "fallback",
+    "error": null,
+    "queue": [],
+    "warnings": [
+     "model_unavailable",
+     "no_journal_decisions"
+    ]
+   },
+   "passed": true
+  },
+  {
+   "case": "fallback_decision",
+   "input": "решение «подозрительная» о транзакции 9000000001",
+   "basis": "журнал работает и без модели",
+   "config": "неверный sha256 модели",
+   "expected": {
+    "http": 200,
+    "status": "recorded"
+   },
+   "actual": {
+    "http": 200,
+    "status": "recorded",
+    "error": null
+   },
+   "passed": true
+  },
+  {
+   "case": "fallback",
+   "input": "тот же период после решения",
+   "basis": "резервный путь: правило ЛР 6 по решениям о соседях",
+   "config": "неверный sha256 модели",
+   "expected": {
+    "http": 200,
+    "status": "fallback",
+    "queue": "соседи транзакции с решением, risk = null"
+   },
+   "actual": {
+    "http": 200,
+    "status": "fallback",
+    "error": null,
+    "queue": [
+     9000000002,
+     9000000007
+    ],
+    "warnings": [
+     "model_unavailable"
+    ]
+   },
+   "passed": true
+  }
+ ]
+}

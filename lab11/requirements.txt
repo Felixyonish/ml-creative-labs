@@ -1,0 +1,7 @@
+# Модулю aml_queue библиотеки не нужны: только стандартная библиотека Python 3.10+.
+# Список ниже нужен только для tools/build_model.py, tools/check_real.py и ноутбука.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+ipykernel
