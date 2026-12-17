@@ -1,0 +1,20 @@
+{
+ "config_version": "1.1",
+ "module_version": "1.1",
+ "model_file": "model/model_v1.json",
+ "model_sha256": "4030dc52447c094608810eaefef316693b08fc6886292b9ba306fbacfb9c0588",
+ "knowledge_file": "knowledge/knowledge_v1.0.json",
+ "knowledge_sha256": "3c417e0571a67cc9358b49bc379b7ddf9b4ef5a8dc9b52a62737d6320cc45ba1",
+ "feedback_file": "runtime/feedback.jsonl",
+ "roles": {"specialist": ["U01", "U02"], "expert": ["EXP01"]},
+ "k_default": 640,
+ "k_max": 5000,
+ "max_transactions": 25000,
+ "max_body_bytes": 134217728,
+ "max_period_chars": 64,
+ "max_comment_chars": 500,
+ "top_features": 3,
+ "explanation_template": "1.1",
+ "host": "127.0.0.1",
+ "port": 8766
+}

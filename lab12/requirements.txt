@@ -1,0 +1,8 @@
+# Модулю aml_queue библиотеки не нужны: только стандартная библиотека Python 3.10+.
+# Список ниже нужен только для tools/check_real.py (проверка на периоде Elliptic) и ноутбука.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+ipykernel

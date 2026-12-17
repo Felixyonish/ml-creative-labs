@@ -1,0 +1,9 @@
+{
+ "period": "demo-1",
+ "txId": 9000000007,
+ "action": "escalate",
+ "actor": "U02",
+ "reason_code": "conflict",
+ "explanation_usefulness": 1,
+ "comment": "оценка модели высокая, единственный проверенный сосед 8 законный, по карточке решить нельзя"
+}

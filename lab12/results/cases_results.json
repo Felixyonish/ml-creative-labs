@@ -1,0 +1,673 @@
+{
+ "environment": {
+  "python": "3.13.9",
+  "система": "Windows 11",
+  "модуль": "1.1",
+  "конфигурация": "1.1",
+  "модель": "А: логистическая регрессия на 165 признаках транзакции (baseline ЛР 7)",
+  "sha256 модели": "4030dc52447c094608810eaefef316693b08fc6886292b9ba306fbacfb9c0588",
+  "слой знаний": "1.0",
+  "sha256 слоя знаний": "3c417e0571a67cc9358b49bc379b7ddf9b4ef5a8dc9b52a62737d6320cc45ba1",
+  "роли": {
+   "specialist": [
+    "U01",
+    "U02"
+   ],
+   "expert": [
+    "EXP01"
+   ]
+  },
+  "шаблон объяснения": "1.1",
+  "сторонние библиотеки": "не используются",
+  "время записей журнала в примерах": "2026-12-17T10:00:00Z",
+  "номер транзакции n": "txId = 9 000 000 000 + n, синтетические транзакции, не Elliptic"
+ },
+ "passed": 30,
+ "total": 30,
+ "cases": [
+  {
+   "case": "health_start",
+   "input": "GET /health до сценария",
+   "basis": "состояние модуля и версии",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "модель и слой знаний 1.0 загружены, журнал пуст"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null
+   },
+   "passed": true
+  },
+  {
+   "case": "knowledge",
+   "input": "GET /knowledge",
+   "basis": "правила прослеживаются до источника",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "7 правил K1-K7, у каждого источник и место в коде"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_start",
+   "input": "синтетический период demo-1: 40 транзакций, 50 связей, k = 5",
+   "basis": "очередь с источниками и статусами",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь 2 4 5 1 7; решены 3 8 36 по реестру; у 5 и 7 пометка model_rule_conflict"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     2,
+     4,
+     5,
+     1,
+     7
+    ],
+    "already_decided": [
+     3,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_correct_unverified",
+   "input": "correct для транзакции 7, у которой нет записи в реестре",
+   "basis": "править можно только проверенную запись",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "not_in_registry",
+    "what": "отказ с подсказкой: confirm, reject или escalate"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "not_in_registry"
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_actor_name",
+   "input": "actor «Иванов И.И.» вместо кода участника",
+   "basis": "в журнал пишется только код участника (ЛР 2)",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "actor_must_be_code"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "actor_must_be_code"
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_personal_comment",
+   "input": "в комментарии номер телефона",
+   "basis": "в журнале нет лишних персональных данных",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "personal_data_in_comment"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "personal_data_in_comment"
+   },
+   "passed": true
+  },
+  {
+   "case": "correct",
+   "input": "U01 предлагает исправить запись 8: «законная» на «незаконная»",
+   "basis": "случай 1: предложение исправления",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "pending_review",
+    "what": "ev-000001; реестр и модель не меняются"
+   },
+   "actual": {
+    "http": 200,
+    "status": "pending_review",
+    "error": null,
+    "event_id": "ev-000001"
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_after_correct",
+   "input": "тот же период после правки",
+   "basis": "правка ждет эксперта",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь и оценки те же; у 8 в списке проверенных ссылка на ev-000001, статус 8 в реестре прежний"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     2,
+     4,
+     5,
+     1,
+     7
+    ],
+    "already_decided": [
+     3,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "escalate",
+   "input": "U02 передает эксперту карточку 7: модель высоко, проверенный сосед законный",
+   "basis": "случай 2: эскалация сомнительной карточки",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "pending_review",
+    "what": "ev-000002; карточка остается в очереди"
+   },
+   "actual": {
+    "http": 200,
+    "status": "pending_review",
+    "error": null,
+    "event_id": "ev-000002"
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_after_escalate",
+   "input": "тот же период после эскалации",
+   "basis": "статус видно в карточке",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "7 на месте 5 с пометкой on_review, рекомендация дождаться эксперта"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     2,
+     4,
+     5,
+     1,
+     7
+    ],
+    "already_decided": [
+     3,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_second_event",
+   "input": "U01 подтверждает 7, пока эскалация не рассмотрена",
+   "basis": "одно открытое событие на транзакцию",
+   "config": "основная",
+   "expected": {
+    "http": 409,
+    "error": "open_event_exists",
+    "what": "отказ со ссылкой на ev-000002"
+   },
+   "actual": {
+    "http": 409,
+    "status": "error",
+    "error": "open_event_exists"
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_already_verified",
+   "input": "U02 подтверждает 3, у которой статус уже в реестре",
+   "basis": "проверенный статус меняется только правкой",
+   "config": "основная",
+   "expected": {
+    "http": 409,
+    "error": "already_verified"
+   },
+   "actual": {
+    "http": 409,
+    "status": "error",
+    "error": "already_verified"
+   },
+   "passed": true
+  },
+  {
+   "case": "confirm",
+   "input": "U01 подтверждает 2",
+   "basis": "решение специалиста",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "recorded",
+    "what": "ev-000003"
+   },
+   "actual": {
+    "http": 200,
+    "status": "recorded",
+    "error": null,
+    "event_id": "ev-000003"
+   },
+   "passed": true
+  },
+  {
+   "case": "reject",
+   "input": "U02 отклоняет 5 с причиной explained",
+   "basis": "решение специалиста",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "recorded",
+    "what": "ev-000004"
+   },
+   "actual": {
+    "http": 200,
+    "status": "recorded",
+    "error": null,
+    "event_id": "ev-000004"
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_after_decisions",
+   "input": "тот же период после решений по 2 и 5",
+   "basis": "допуск K4: решенные вне очереди",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь 4 1 7 6 28; решены 2 3 5 8 36"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     4,
+     1,
+     7,
+     6,
+     28
+    ],
+    "already_decided": [
+     2,
+     3,
+     5,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "pending_list",
+   "input": "GET /feedback?status=pending_review",
+   "basis": "что ждет эксперта",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "ev-000001 и ev-000002"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "events": {
+     "ev-000001": "pending_review",
+     "ev-000002": "pending_review"
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_review_by_specialist",
+   "input": "U01 пытается принять свою правку ev-000001",
+   "basis": "принимает только эксперт",
+   "config": "основная",
+   "expected": {
+    "http": 403,
+    "error": "role_not_allowed"
+   },
+   "actual": {
+    "http": 403,
+    "status": "error",
+    "error": "role_not_allowed"
+   },
+   "passed": true
+  },
+  {
+   "case": "review_correct",
+   "input": "EXP01 принимает правку ev-000001",
+   "basis": "проверка ответственным",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "accepted",
+    "what": "войдет в следующую версию реестра, сейчас реестр прежний"
+   },
+   "actual": {
+    "http": 200,
+    "status": "accepted",
+    "error": null,
+    "event_id": "ev-000001"
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_escalate_without_status",
+   "input": "EXP01 принимает эскалацию ev-000002 без статуса",
+   "basis": "по эскалации эксперт решает статус сам",
+   "config": "основная",
+   "expected": {
+    "http": 400,
+    "error": "status_required"
+   },
+   "actual": {
+    "http": 400,
+    "status": "error",
+    "error": "status_required"
+   },
+   "passed": true
+  },
+  {
+   "case": "review_escalate",
+   "input": "EXP01 принимает эскалацию ev-000002 со статусом «незаконная»",
+   "basis": "проверка ответственным",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "accepted"
+   },
+   "actual": {
+    "http": 200,
+    "status": "accepted",
+    "error": null,
+    "event_id": "ev-000002"
+   },
+   "passed": true
+  },
+  {
+   "case": "review_confirm",
+   "input": "EXP01 принимает решение ev-000003",
+   "basis": "проверка ответственным",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "accepted"
+   },
+   "actual": {
+    "http": 200,
+    "status": "accepted",
+    "error": null,
+    "event_id": "ev-000003"
+   },
+   "passed": true
+  },
+  {
+   "case": "review_reject",
+   "input": "EXP01 отклоняет решение ev-000004 с причиной",
+   "basis": "отказ с объяснением",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "rejected",
+    "what": "карточка 5 вернется в очередь"
+   },
+   "actual": {
+    "http": 200,
+    "status": "rejected",
+    "error": null,
+    "event_id": "ev-000004"
+   },
+   "passed": true
+  },
+  {
+   "case": "refuse_review_again",
+   "input": "EXP01 повторно рассматривает ev-000004",
+   "basis": "решение эксперта не переписывается",
+   "config": "основная",
+   "expected": {
+    "http": 409,
+    "error": "already_reviewed"
+   },
+   "actual": {
+    "http": 409,
+    "status": "error",
+    "error": "already_reviewed"
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_after_review",
+   "input": "тот же период после решений эксперта, реестр еще 1.0",
+   "basis": "принятое не попадает в знания сразу",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь 4 5 1 6 28; решены 2 3 7 8 36; у 1 по правилу K3 еще «0, оснований нет», оценки те же"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     4,
+     5,
+     1,
+     6,
+     28
+    ],
+    "already_decided": [
+     2,
+     3,
+     7,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "journal_end",
+   "input": "GET /feedback",
+   "basis": "журнал после сценария",
+   "config": "основная",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "4 события: 3 приняты, 1 отклонено"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "events": {
+     "ev-000001": "accepted",
+     "ev-000002": "accepted",
+     "ev-000003": "accepted",
+     "ev-000004": "rejected"
+    }
+   },
+   "passed": true
+  },
+  {
+   "case": "knowledge_build",
+   "input": "python -m aml_queue knowledge-build --out knowledge_v1.1.json",
+   "basis": "новая версия знаний только из принятых событий",
+   "config": "основная",
+   "expected": {
+    "http": null,
+    "status": "built",
+    "what": "версия 1.1: 8 «законная» на «незаконная», 7 и 2 «незаконная»; отклоненное ev-000004 не вошло"
+   },
+   "actual": {
+    "http": null,
+    "status": "built",
+    "error": null,
+    "changes": [
+     [
+      8,
+      "законная",
+      "незаконная"
+     ],
+     [
+      7,
+      null,
+      "незаконная"
+     ],
+     [
+      2,
+      null,
+      "незаконная"
+     ]
+    ]
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_v11",
+   "input": "тот же период с версией 1.1 и тем же журналом",
+   "basis": "знания после проверки меняют следующие решения",
+   "config": "версия 1.1",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь 4 5 1 6 28; у 1 правило K3 «1» с высокой уверенностью, у 6 «1» с низкой; модель и оценки те же"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     4,
+     5,
+     1,
+     6,
+     28
+    ],
+    "already_decided": [
+     2,
+     3,
+     7,
+     8,
+     36
+    ],
+    "warnings": []
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_no_knowledge",
+   "input": "тот же период, sha256 слоя знаний неверный",
+   "basis": "отсутствие знания не прячется",
+   "config": "слой знаний недоступен",
+   "expected": {
+    "http": 200,
+    "status": "ok",
+    "what": "очередь по модели 2 8 4 5 1, предупреждение knowledge_unavailable, у карточек пометка no_knowledge"
+   },
+   "actual": {
+    "http": 200,
+    "status": "ok",
+    "error": null,
+    "queue": [
+     2,
+     8,
+     4,
+     5,
+     1
+    ],
+    "already_decided": [],
+    "warnings": [
+     "knowledge_unavailable"
+    ]
+   },
+   "passed": true
+  },
+  {
+   "case": "feedback_no_knowledge",
+   "input": "правка при недоступном слое знаний",
+   "basis": "действие не записывается молча",
+   "config": "слой знаний недоступен",
+   "expected": {
+    "http": 503,
+    "error": "knowledge_unavailable"
+   },
+   "actual": {
+    "http": 503,
+    "status": "error",
+    "error": "knowledge_unavailable"
+   },
+   "passed": true
+  },
+  {
+   "case": "queue_fallback",
+   "input": "тот же период, sha256 модели неверный",
+   "basis": "резерв: правило K3 по реестру",
+   "config": "модель недоступна",
+   "expected": {
+    "http": 200,
+    "status": "fallback",
+    "what": "очередь 2 34 4 без оценок риска"
+   },
+   "actual": {
+    "http": 200,
+    "status": "fallback",
+    "error": null,
+    "queue": [
+     2,
+     34,
+     4
+    ],
+    "already_decided": [
+     3,
+     8,
+     36
+    ],
+    "warnings": [
+     "model_unavailable"
+    ]
+   },
+   "passed": true
+  }
+ ]
+}

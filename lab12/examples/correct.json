@@ -1,0 +1,9 @@
+{
+ "period": "demo-1",
+ "txId": 9000000008,
+ "action": "correct",
+ "actor": "U01",
+ "reason_code": "new_evidence",
+ "proposed_status": "незаконная",
+ "comment": "по сведениям специалиста 8 входит в ту же цепочку переводов, что 1-7; запись 1.0 устарела"
+}

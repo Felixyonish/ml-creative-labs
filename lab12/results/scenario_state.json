@@ -1,0 +1,983 @@
+{
+ "environment": {
+  "python": "3.13.9",
+  "система": "Windows 11",
+  "модуль": "1.1",
+  "конфигурация": "1.1",
+  "модель": "А: логистическая регрессия на 165 признаках транзакции (baseline ЛР 7)",
+  "sha256 модели": "4030dc52447c094608810eaefef316693b08fc6886292b9ba306fbacfb9c0588",
+  "слой знаний": "1.0",
+  "sha256 слоя знаний": "3c417e0571a67cc9358b49bc379b7ddf9b4ef5a8dc9b52a62737d6320cc45ba1",
+  "роли": {
+   "specialist": [
+    "U01",
+    "U02"
+   ],
+   "expert": [
+    "EXP01"
+   ]
+  },
+  "шаблон объяснения": "1.1",
+  "сторонние библиотеки": "не используются",
+  "время записей журнала в примерах": "2026-12-17T10:00:00Z",
+  "номер транзакции n": "txId = 9 000 000 000 + n, синтетические транзакции, не Elliptic"
+ },
+ "states": [
+  {
+   "case": "queue_start",
+   "status": "ok",
+   "knowledge_version": "1.0",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 2,
+     "risk": 0.959347,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      4
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      3
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 7,
+     "risk": 0.656038,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      2
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": []
+  },
+  {
+   "case": "queue_after_correct",
+   "status": "ok",
+   "knowledge_version": "1.0",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 2,
+     "risk": 0.959347,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      4
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      3
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 7,
+     "risk": 0.656038,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      2
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": [
+      "ev-000001"
+     ]
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": [
+    {
+     "event_id": "ev-000001",
+     "n": 8,
+     "action": "correct",
+     "actor": "U01",
+     "status": "pending_review"
+    }
+   ]
+  },
+  {
+   "case": "queue_after_escalate",
+   "status": "ok",
+   "knowledge_version": "1.0",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 2,
+     "risk": 0.959347,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      4
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      3
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 7,
+     "risk": 0.656038,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      2
+     ],
+     "flags": [
+      "model_rule_conflict",
+      "on_review"
+     ],
+     "recommended_action": "дождаться решения эксперта"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": [
+      "ev-000001"
+     ]
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": [
+    {
+     "event_id": "ev-000001",
+     "n": 8,
+     "action": "correct",
+     "actor": "U01",
+     "status": "pending_review"
+    },
+    {
+     "event_id": "ev-000002",
+     "n": 7,
+     "action": "escalate",
+     "actor": "U02",
+     "status": "pending_review"
+    }
+   ]
+  },
+  {
+   "case": "queue_after_decisions",
+   "status": "ok",
+   "knowledge_version": "1.0",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 7,
+     "risk": 0.656038,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      2
+     ],
+     "flags": [
+      "model_rule_conflict",
+      "on_review"
+     ],
+     "recommended_action": "дождаться решения эксперта"
+    },
+    {
+     "n": 6,
+     "risk": 0.55303,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 28,
+     "risk": 0.003752,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      1
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 2,
+     "status": "незаконная",
+     "source": "решение специалиста (ждет проверки эксперта)",
+     "on_review": []
+    },
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 5,
+     "status": "законная",
+     "source": "решение специалиста (ждет проверки эксперта)",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": [
+      "ev-000001"
+     ]
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": [
+    {
+     "event_id": "ev-000001",
+     "n": 8,
+     "action": "correct",
+     "actor": "U01",
+     "status": "pending_review"
+    },
+    {
+     "event_id": "ev-000002",
+     "n": 7,
+     "action": "escalate",
+     "actor": "U02",
+     "status": "pending_review"
+    },
+    {
+     "event_id": "ev-000003",
+     "n": 2,
+     "action": "confirm",
+     "actor": "U01",
+     "status": "recorded"
+    },
+    {
+     "event_id": "ev-000004",
+     "n": 5,
+     "action": "reject",
+     "actor": "U02",
+     "status": "recorded"
+    }
+   ]
+  },
+  {
+   "case": "queue_after_review",
+   "status": "ok",
+   "knowledge_version": "1.0",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      3
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 6,
+     "risk": 0.55303,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 28,
+     "risk": 0.003752,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      1
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 2,
+     "status": "незаконная",
+     "source": "решение специалиста (принято экспертом, войдет в следующую версию реестра)",
+     "on_review": []
+    },
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 7,
+     "status": "незаконная",
+     "source": "решение эксперта по эскалации, войдет в следующую версию реестра",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": [
+    {
+     "event_id": "ev-000001",
+     "n": 8,
+     "action": "correct",
+     "actor": "U01",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000002",
+     "n": 7,
+     "action": "escalate",
+     "actor": "U02",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000003",
+     "n": 2,
+     "action": "confirm",
+     "actor": "U01",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000004",
+     "n": 5,
+     "action": "reject",
+     "actor": "U02",
+     "status": "rejected"
+    }
+   ]
+  },
+  {
+   "case": "queue_v11",
+   "status": "ok",
+   "knowledge_version": "1.1",
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "высокая"
+     },
+     "verified": [
+      0,
+      1,
+      3
+     ],
+     "flags": [
+      "model_rule_conflict"
+     ],
+     "recommended_action": "передать эксперту (escalate)"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "высокая"
+     },
+     "verified": [
+      2,
+      0,
+      0
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 6,
+     "risk": 0.55303,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      1
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 28,
+     "risk": 0.003752,
+     "rule_K3": {
+      "decision": "0, оснований нет",
+      "confidence": "низкая"
+     },
+     "verified": [
+      0,
+      0,
+      1
+     ],
+     "flags": [],
+     "recommended_action": "проверить и решить: confirm или reject"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 2,
+     "status": "незаконная",
+     "source": "реестр 1.1: решение специалиста confirm, принято экспертом",
+     "on_review": []
+    },
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.1: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 7,
+     "status": "незаконная",
+     "source": "реестр 1.1: эскалация специалиста, статус задал эксперт",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "незаконная",
+     "source": "реестр 1.1: правка специалиста, принята экспертом",
+     "on_review": []
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.1: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": [
+    {
+     "event_id": "ev-000001",
+     "n": 8,
+     "action": "correct",
+     "actor": "U01",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000002",
+     "n": 7,
+     "action": "escalate",
+     "actor": "U02",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000003",
+     "n": 2,
+     "action": "confirm",
+     "actor": "U01",
+     "status": "accepted"
+    },
+    {
+     "event_id": "ev-000004",
+     "n": 5,
+     "action": "reject",
+     "actor": "U02",
+     "status": "rejected"
+    }
+   ]
+  },
+  {
+   "case": "queue_no_knowledge",
+   "status": "ok",
+   "knowledge_version": null,
+   "model_sha256": "4030dc52447c",
+   "queue": [
+    {
+     "n": 2,
+     "risk": 0.959347,
+     "rule_K3": null,
+     "verified": [
+      null,
+      null,
+      null
+     ],
+     "flags": [
+      "no_knowledge"
+     ],
+     "recommended_action": "проверить по исходным данным; записать действие можно после восстановления слоя знаний"
+    },
+    {
+     "n": 8,
+     "risk": 0.840682,
+     "rule_K3": null,
+     "verified": [
+      null,
+      null,
+      null
+     ],
+     "flags": [
+      "no_knowledge"
+     ],
+     "recommended_action": "проверить по исходным данным; записать действие можно после восстановления слоя знаний"
+    },
+    {
+     "n": 4,
+     "risk": 0.80536,
+     "rule_K3": null,
+     "verified": [
+      null,
+      null,
+      null
+     ],
+     "flags": [
+      "no_knowledge"
+     ],
+     "recommended_action": "проверить по исходным данным; записать действие можно после восстановления слоя знаний"
+    },
+    {
+     "n": 5,
+     "risk": 0.766344,
+     "rule_K3": null,
+     "verified": [
+      null,
+      null,
+      null
+     ],
+     "flags": [
+      "no_knowledge"
+     ],
+     "recommended_action": "проверить по исходным данным; записать действие можно после восстановления слоя знаний"
+    },
+    {
+     "n": 1,
+     "risk": 0.749938,
+     "rule_K3": null,
+     "verified": [
+      null,
+      null,
+      null
+     ],
+     "flags": [
+      "no_knowledge"
+     ],
+     "recommended_action": "проверить по исходным данным; записать действие можно после восстановления слоя знаний"
+    }
+   ],
+   "already_decided": [],
+   "journal": []
+  },
+  {
+   "case": "queue_fallback",
+   "status": "fallback",
+   "knowledge_version": "1.0",
+   "model_sha256": "-",
+   "queue": [
+    {
+     "n": 2,
+     "risk": null,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      4
+     ],
+     "flags": [
+      "fallback"
+     ],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 34,
+     "risk": null,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      0,
+      3
+     ],
+     "flags": [
+      "fallback"
+     ],
+     "recommended_action": "проверить и решить: confirm или reject"
+    },
+    {
+     "n": 4,
+     "risk": null,
+     "rule_K3": {
+      "decision": "1, передать на проверку",
+      "confidence": "низкая"
+     },
+     "verified": [
+      1,
+      1,
+      2
+     ],
+     "flags": [
+      "fallback"
+     ],
+     "recommended_action": "проверить и решить: confirm или reject"
+    }
+   ],
+   "already_decided": [
+    {
+     "n": 3,
+     "status": "незаконная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 8,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    },
+    {
+     "n": 36,
+     "status": "законная",
+     "source": "реестр 1.0: учебный пример: статус синтетической транзакции задан составителем слоя знаний 1.0, это не проверка настоящей операции",
+     "on_review": []
+    }
+   ],
+   "journal": []
+  }
+ ]
+}
